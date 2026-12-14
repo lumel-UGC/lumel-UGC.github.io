@@ -844,27 +844,32 @@ const DADOS = {
   // titulo: curto | nicho | formato: ADS, review, unboxing, tutorial ou nativo
   // video: arquivo .mp4 | capa: imagem opcional antes de tocar | res: resultado real (ex.: '116 vendas'), ou vazio
   destaques: [
-    { titulo: 'Carrega',              nicho: '', formato: '', video: 'midia/destaques/1.mp4', capa: '', res: '' },
-    { titulo: 'LitorAlma',            nicho: '', formato: '', video: 'midia/destaques/2.mp4', capa: '', res: '' },
-    { titulo: 'LudCo',                nicho: '', formato: '', video: 'midia/destaques/3.mp4', capa: '', res: '' },
-    { titulo: 'Magia do Natal das mães', nicho: '', formato: '', video: 'midia/destaques/4.mp4', capa: '', res: '' },
-    { titulo: 'Mercearia Maravilha',  nicho: '', formato: '', video: 'midia/destaques/5.mp4', capa: '', res: '' },
-    { titulo: 'Pequeno Príncipe',     nicho: '', formato: '', video: 'midia/destaques/6.mp4', capa: '', res: '' }
+    { titulo: 'Carrega',                 nicho: 'Moda',             formato: '', video: 'midia/destaques/1.mp4', capa: '', res: '' },
+    { titulo: 'LitorAlma',               nicho: 'Moda',             formato: '', video: 'midia/destaques/2.mp4', capa: '', res: '' },
+    { titulo: 'LudCo',                   nicho: 'Maternidade',      formato: '', video: 'midia/destaques/3.mp4', capa: '', res: '' },
+    { titulo: 'Magia do Natal das mães', nicho: 'Maternidade',      formato: '', video: 'midia/destaques/4.mp4', capa: '', res: '' },
+    { titulo: 'Mercearia Maravilha',     nicho: 'Casa e decoração', formato: '', video: 'midia/destaques/5.mp4', capa: '', res: '' },
+    { titulo: 'Pequeno Príncipe',        nicho: 'Casa e decoração', formato: '', video: 'midia/destaques/6.mp4', capa: '', res: '' }
   ],
 
   // Nichos: cada um vira uma "página" com carrossel. Mínimo 3 vídeos por nicho.
   // Liste só os vídeos que já existem: enquanto tiver menos de 3, a página mostra
   // os espaços que faltam e a etiqueta "mínimo 3 vídeos".
   // Pra acrescentar vídeo, copie uma linha e troque o título e o nome do arquivo.
+  // Um vídeo que já está em midia/destaques pode aparecer aqui também, sem copiar o arquivo.
   nichos: [
     { nome: 'Moda', videos: [
-      // ex.: { titulo: 'Look do dia', formato: 'nativo', video: 'midia/nichos/moda/1.mp4', capa: '' },
+      { titulo: 'Carrega',   formato: '', video: 'midia/destaques/1.mp4', capa: '' },
+      { titulo: 'LitorAlma', formato: '', video: 'midia/destaques/2.mp4', capa: '' }
     ]},
     { nome: 'Casa e decoração', videos: [
-      { titulo: 'Mil Plantas', formato: '', video: 'midia/nichos/casa-e-decoracao/1.mp4', capa: '' }
+      { titulo: 'Mil Plantas',         formato: '', video: 'midia/nichos/casa-e-decoracao/1.mp4', capa: '' },
+      { titulo: 'Mercearia Maravilha', formato: '', video: 'midia/destaques/5.mp4', capa: '' },
+      { titulo: 'Pequeno Príncipe',    formato: '', video: 'midia/destaques/6.mp4', capa: '' }
     ]},
     { nome: 'Maternidade', videos: [
-      // ex.: { titulo: 'Rotina com bebê', formato: 'review', video: 'midia/nichos/maternidade/1.mp4', capa: '' },
+      { titulo: 'LudCo',                   formato: '', video: 'midia/destaques/3.mp4', capa: '' },
+      { titulo: 'Magia do Natal das mães', formato: '', video: 'midia/destaques/4.mp4', capa: '' }
     ]}
   ],
 
