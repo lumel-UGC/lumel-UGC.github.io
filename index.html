@@ -458,7 +458,7 @@ function montarFaixa(){
 }
 
 function montarDestaques(){
-  var lista = (DADOS.destaques || []).slice(0, 3);
+  var lista = (DADOS.destaques || []).slice();
   while (lista.length < 3) lista.push({});
   var cards = lista.map(function(d, i){
     return '<article class="dest-card' + (i === 0 ? ' forte' : '') + '">' +
@@ -633,6 +633,10 @@ function ligarVideos(){
       if (box.dataset.auto) videoAuto = null;
     };
     if (v.error) falhou(); else v.addEventListener('error', falhou, { once: true });
+
+    /* vídeo que não é 9:16 aparece inteiro (sem cortar as laterais) */
+    var ajustar = function(){ if (v.videoWidth && Math.abs(v.videoWidth / v.videoHeight - 9 / 16) > 0.04) v.style.objectFit = 'contain'; };
+    if (v.readyState >= 1) ajustar(); else v.addEventListener('loadedmetadata', ajustar, { once: true });
 
     var abrir = function(){ if (!box.classList.contains('vazio')) abrirPlayer(box.dataset.src, box.dataset.titulo); };
     box.addEventListener('click', abrir);
@@ -835,13 +839,17 @@ const DADOS = {
     'Edição pronta pra anúncio, com gancho forte e som tratado.'
   ],
 
-  // Os 3 MELHORES vídeos (não os mais recentes). O primeiro é o mais forte e toca sozinho.
+  // Os MELHORES vídeos (não os mais recentes). O primeiro é o mais forte: fica no centro e toca sozinho.
+  // Pra mudar a ordem, troque as linhas de lugar.
   // titulo: curto | nicho | formato: ADS, review, unboxing, tutorial ou nativo
   // video: arquivo .mp4 | capa: imagem opcional antes de tocar | res: resultado real (ex.: '116 vendas'), ou vazio
   destaques: [
-    { titulo: '', nicho: '', formato: '', video: 'midia/destaques/1.mp4', capa: '', res: '' },
-    { titulo: '', nicho: '', formato: '', video: 'midia/destaques/2.mp4', capa: '', res: '' },
-    { titulo: '', nicho: '', formato: '', video: 'midia/destaques/3.mp4', capa: '', res: '' }
+    { titulo: 'Carrega',              nicho: '', formato: '', video: 'midia/destaques/1.mp4', capa: '', res: '' },
+    { titulo: 'LitorAlma',            nicho: '', formato: '', video: 'midia/destaques/2.mp4', capa: '', res: '' },
+    { titulo: 'LudCo',                nicho: '', formato: '', video: 'midia/destaques/3.mp4', capa: '', res: '' },
+    { titulo: 'Magia do Natal das mães', nicho: '', formato: '', video: 'midia/destaques/4.mp4', capa: '', res: '' },
+    { titulo: 'Mercearia Maravilha',  nicho: '', formato: '', video: 'midia/destaques/5.mp4', capa: '', res: '' },
+    { titulo: 'Pequeno Príncipe',     nicho: '', formato: '', video: 'midia/destaques/6.mp4', capa: '', res: '' }
   ],
 
   // Nichos: cada um vira uma "página" com carrossel. Mínimo 3 vídeos por nicho.
