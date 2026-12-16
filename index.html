@@ -892,7 +892,14 @@ const DADOS = {
 
   // Marcas que você já atendeu (faixa que rola e lista no fim dos depoimentos).
   // Só o nome: 'Marca X'   |   Com logo: { nome: 'Marca X', logo: 'midia/logos/marca-x.png' }
-  marcas: [],
+  // Enquanto o arquivo do logo não existir, a faixa mostra o nome da marca em texto.
+  marcas: [
+    { nome: 'Babatchu',            logo: 'midia/logos/babatchu.png' },
+    { nome: 'Mercearia Maravilha', logo: 'midia/logos/mercearia-maravilha.png' },
+    { nome: 'Carrega',             logo: 'midia/logos/carrega.png' },
+    { nome: 'LitorAlma',           logo: 'midia/logos/litoralma.png' },
+    { nome: 'LudCo',               logo: 'midia/logos/ludco.png' }
+  ],
 
   // Texto curto embaixo de "Bora fazer o vídeo da sua marca?"
   contatoTexto: 'Me conta o produto e o prazo: eu volto com ideia de roteiro e orçamento.',
