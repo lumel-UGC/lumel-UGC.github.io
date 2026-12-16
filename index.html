@@ -516,6 +516,8 @@ function montarNichos(){
 
 function montarDepoimentos(){
   var lista = (DADOS.elogios || []).slice(0, 3);
+  /* enquanto nenhum depoimento real for preenchido, os cards ficam escondidos */
+  var temElogio = lista.some(function(e){ return e && (!vazio(e.texto) || !vazio(e.print)); });
   while (lista.length < 3) lista.push({});
   var cards = lista.map(function(e){
     if (vazio(e.texto) && vazio(e.print)) {
@@ -534,8 +536,8 @@ function montarDepoimentos(){
     '<div class="wrap">' +
       '<span class="etq">O que as marcas falam</span>' +
       '<h2>Quem já gravou comigo</h2>' +
-      '<div class="elogios">' + cards + '</div>' +
-      '<h3 class="marcas-tit">Marcas que já atendi</h3>' +
+      (temElogio ? '<div class="elogios">' + cards + '</div>' : '') +
+      '<h3 class="marcas-tit"' + (temElogio ? '' : ' style="margin-top:28px"') + '>Marcas que já atendi</h3>' +
       '<div class="pilulas">' + pilulas + '</div>' +
     '</div>';
 }
@@ -883,7 +885,8 @@ const DADOS = {
   ],
 
   // Depoimentos REAIS de marcas (nunca invente). texto: a frase | marca: nome | detalhe: contexto do trabalho
-  // print: opcional, imagem do print (ex.: 'midia/print-marca.jpg'). Vazio = espaço tracejado com dica.
+  // print: opcional, imagem do print (ex.: 'midia/print-marca.jpg').
+  // Enquanto os 3 estiverem vazios, os cards não aparecem. Com 1 preenchido, os vazios voltam com a dica.
   elogios: [
     { texto: '', marca: '', detalhe: '', print: '' },
     { texto: '', marca: '', detalhe: '', print: '' },
